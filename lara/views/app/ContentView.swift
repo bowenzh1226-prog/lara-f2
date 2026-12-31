@@ -362,6 +362,14 @@ struct ContentView: View {
     
     private var ActionsSection: some View {
         Section(header: HeaderLabel(text: "Actions", icon: "wrench.and.screwdriver")) {
+            if mgr.dsready {
+                Button("Run UWorld Read-Only Probe") {
+                    DispatchQueue.global(qos: .userInitiated).async {
+                        uworld_probe_run()
+                    }
+                }
+                .disabled(mgr.dsrunning)
+            }
             Button("Respring", action: {
                 mgr.respring()
             })
