@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-15-large
 
     steps:
       - name: checkout
@@ -106,5 +106,6 @@ jobs:
             --prerelease
       
           gh release upload nightly build/lara.ipa --clobber
+
 
 
